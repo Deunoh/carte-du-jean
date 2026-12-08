@@ -26,14 +26,3 @@ python3 -m http.server 4173
 ```
 
 Puis ouvre http://localhost:4173.
-
-## Mettre en ligne sur GitHub Pages
-
-1. Crée un dépôt public sur GitHub, par exemple `carte-du-jean`.
-2. Pousse le code :
-   ```bash
-   git remote add origin https://github.com/<ton-pseudo>/carte-du-jean.git
-   git push -u origin main
-   ```
-3. Sur GitHub : **Settings → Pages → Source : Deploy from a branch → `main` / `(root)`**.
-4. Après environ une minute, le site est en ligne sur `https://<ton-pseudo>.github.io/carte-du-jean/`.
