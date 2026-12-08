@@ -11,15 +11,15 @@ window.JB_CARDS = [
   { id: "bateau", name: "Jean Bateau", emoji: "⛵", rarity: "rare", type: "Marin", hue: 200,
     power: "Ça tangue", text: "Donne le mal de mer à toute la table dès qu’il se balance sur sa chaise.",
     flavor: "Il n’a jamais quitté le port, mais il en parle comme un capitaine.", atk: 1200, def: 900 },
-  { id: "bannette", name: "Jean Bannette", emoji: "🧺", rarity: "commune", type: "Boulanger", hue: 35,
+  { id: "bannette", name: "Jean Bannette", emoji: "🧺", rarity: "legendaire", type: "Boulanger", hue: 35,
     power: "Panière infinie", text: "Peut stocker 14 croissants sans que personne ne s’en aperçoive.",
-    flavor: "La bannette est pleine. La bannette est toujours pleine.", atk: 600, def: 1100 },
+    flavor: "La bannette est pleine. La bannette est toujours pleine.", atk: 2300, def: 2900 },
   { id: "batman", name: "Jean Batman", emoji: "🦇", rarity: "legendaire", type: "Justicier", hue: 235,
     power: "Je suis la nuit", text: "Disparaît dès qu’on parle de réunion. Réapparaît à la machine à café.",
     flavor: "Pas le héros que l’open space mérite, mais celui dont il a besoin.", atk: 2800, def: 2500 },
-  { id: "baltrou", name: "Jean Baltrou", emoji: "⛳", rarity: "rare", type: "Golfeur", hue: 110,
+  { id: "baltrou", name: "Jean Baltrou", emoji: "⛳", rarity: "legendaire", type: "Golfeur", hue: 110,
     power: "Hole in one", text: "Envoie une boulette de papier dans la poubelle à 8 mètres. Du premier coup.",
-    flavor: "Le trou, c’est lui qui le choisit.", atk: 1400, def: 700 },
+    flavor: "Le trou, c’est lui qui le choisit.", atk: 2900, def: 2000 },
 
   // ── Communes ──
   { id: "baguette", name: "Jean Baguette", emoji: "🥖", rarity: "commune", type: "Boulanger", hue: 38,
@@ -165,15 +165,9 @@ window.JB_CARDS = [
   { id: "battle", name: "Jean Battle", emoji: "🎙️", rarity: "rare", type: "Rappeur",
     power: "Clash", text: "Ses rimes en réunion font pleurer le N+2.",
     flavor: "Yo, c’est Jean-Bat’, dans la place, au taf.", atk: 1800, def: 800 },
-  { id: "bayou", name: "Jean Bayou", emoji: "🐊", rarity: "rare", type: "Marécage", hue: 90,
-    power: "Embuscade", text: "Attend immobile près de la machine à café. Des heures.",
-    flavor: "On ne voit que ses yeux dépasser de l’écran.", atk: 1700, def: 1300 },
   { id: "bagnole", name: "Jean Bagnole", emoji: "🚗", rarity: "rare", type: "Véhicule", hue: 5,
     power: "Créneau parfait", text: "Se gare en 47 manœuvres.",
     flavor: "Il te ramène, mais tu payes l’essence.", atk: 1200, def: 1500 },
-  { id: "bagouze", name: "Jean Bagouze", emoji: "💍", rarity: "rare", type: "Bijou", hue: 48,
-    power: "Bling-bling", text: "Éblouit l’adversaire avec sa chevalière.",
-    flavor: "Plaqué or. Mais il ne le sait pas.", atk: 1100, def: 1100 },
   { id: "barjo", name: "Jean Barjo", emoji: "🌀", rarity: "rare", type: "Chaos",
     power: "Idée de génie", text: "A une idée géniale par jour. Elles sont toutes nulles.",
     flavor: "« Et si on refaisait tout en Excel ? »", atk: 1600, def: 600 },
@@ -199,6 +193,10 @@ window.JB_CARDS = [
     power: "Blocage total", text: "Bloque toutes les décisions en réunion.",
     flavor: "Rien ne passe. Rien.", atk: 800, def: 2200 },
 
+  { id: "balloche", name: "Jean Balloche", emoji: "🪩", rarity: "rare", type: "Fêtard", hue: 285,
+    power: "Bal du 14 juillet", text: "Premier sur la piste, dernier à rentrer. Lance la chenille sans prévenir.",
+    flavor: "Il connaît toutes les chorés du bal des pompiers.", atk: 1500, def: 900 },
+
   // ── Épiques ──
   { id: "bastille", name: "Jean Bastille", emoji: "🏰", rarity: "epique", type: "Monument",
     power: "Prise du 14", text: "Impossible de le faire bouger avant 14h.",
@@ -218,15 +216,9 @@ window.JB_CARDS = [
   { id: "bahamas", name: "Jean Bahamas", emoji: "🏝️", rarity: "epique", type: "Vacancier", hue: 180,
     power: "Hors du bureau", text: "Message d’absence activé 11 mois par an.",
     flavor: "« Bonjour, je suis actuellement en congés. »", atk: 1000, def: 2200 },
-  { id: "baraka", name: "Jean Baraka", emoji: "🍀", rarity: "epique", type: "Chanceux", hue: 120,
-    power: "Coup de bol", text: "Tombe sur la fève à chaque galette. Chaque. Fois.",
-    flavor: "On soupçonne une triche. On n’a aucune preuve.", atk: 1800, def: 1800 },
   { id: "bataille", name: "Jean Bataille", emoji: "⚔️", rarity: "epique", type: "Guerrier",
     power: "Bataille navale", text: "Touché. Coulé. Au tableau blanc.",
     flavor: "Il gagne même à la bataille de cartes. Statistiquement suspect.", atk: 2400, def: 1500 },
-  { id: "bathyscaphe", name: "Jean Bathyscaphe", emoji: "🤿", rarity: "epique", type: "Explorateur", hue: 220,
-    power: "Plongée profonde", text: "Descend jusqu’au fond des archives du serveur.",
-    flavor: "Il a vu des fichiers de 2003. Il n’en parle jamais.", atk: 1600, def: 2100 },
   { id: "badaboum", name: "Jean Badaboum", emoji: "💥", rarity: "epique", type: "Explosif", hue: 25,
     power: "Effet domino", text: "Fait tomber une chose. Puis tout le reste.",
     flavor: "Tout était sous contrôle, jusqu’à ce qu’il arrive.", atk: 2600, def: 700 },
@@ -236,9 +228,6 @@ window.JB_CARDS = [
   { id: "banco", name: "Jean Banco", emoji: "🎰", rarity: "epique", type: "Flambeur", hue: 290,
     power: "Tapis", text: "Mise tout sur un seul ticket à gratter. Perd. Recommence.",
     flavor: "« Cette fois, c’est la bonne. »", atk: 2000, def: 1000 },
-  { id: "bachibouzouk", name: "Jean Bachibouzouk", emoji: "🏴‍☠️", rarity: "epique", type: "Pirate",
-    power: "Mille sabords", text: "Jure comme un capitaine quand l’imprimante bourre.",
-    flavor: "Tonnerre de Brest, encore un bourrage papier !", atk: 2100, def: 1300 },
   { id: "banshee", name: "Jean Banshee", emoji: "👻", rarity: "epique", type: "Spectre", hue: 260,
     power: "Cri strident", text: "Hurle dès que le Wi-Fi coupe. On l’entend depuis le parking.",
     flavor: "Les murs ont des oreilles. Lui a des cordes vocales.", atk: 2000, def: 1200 },
@@ -250,26 +239,17 @@ window.JB_CARDS = [
   { id: "bazooka", name: "Jean Bazooka", emoji: "🚀", rarity: "legendaire", type: "Artillerie",
     power: "Répondre à tous", text: "Envoie un mail à toute l’entreprise. Dégâts massifs.",
     flavor: "Il n’y a pas de bouton annuler.", atk: 3000, def: 400 },
-  { id: "barbouze", name: "Jean Barbouze", emoji: "🕵️", rarity: "legendaire", type: "Espion", hue: 240,
-    power: "Agent double", text: "Travaille pour deux services à la fois. Personne n’a rien remarqué.",
-    flavor: "Son vrai nom ? Jean Ba… ce n’est pas important.", atk: 2400, def: 2400 },
   { id: "badass", name: "Jean Badass", emoji: "😎", rarity: "legendaire", type: "Légende",
     power: "Lunettes noires", text: "Ne se retourne jamais pour regarder l’explosion.",
     flavor: "Il garde ses lunettes de soleil en visio.", atk: 2700, def: 2300 },
   { id: "baryonyx", name: "Jean Baryonyx", emoji: "🦖", rarity: "legendaire", type: "Dinosaure", hue: 100,
     power: "Préhistorique", text: "Utilise encore Internet Explorer. Et il en est fier.",
     flavor: "Il était là avant le Wi-Fi.", atk: 2900, def: 2100 },
-  { id: "batbateau", name: "Jean Batbateau", emoji: "🛥️", rarity: "legendaire", type: "Fusion", hue: 230,
-    power: "Batcoque", text: "Fusion de Jean Batman et Jean Bateau. Patrouille dans le port de Gotham.",
-    flavor: "Na-na-na-na-na-na… GLOUGLOU.", atk: 2600, def: 2600 },
 
   // ── Cartes spéciales (jours de fête) ──
   { id: "balthazar", name: "Jean Balthazar", emoji: "👑", rarity: "legendaire", type: "Roi mage", hue: 45,
     power: "Don de myrrhe", text: "Apporte des cadeaux que personne ne sait utiliser.",
     flavor: "Il a suivi l’étoile. Il s’est quand même perdu.", atk: 2500, def: 2500 },
-  { id: "baboule", name: "Jean Baboule de Noël", emoji: "🎄", rarity: "epique", type: "Festif", hue: 140,
-    power: "Boule à facettes", text: "Brille sur le sapin. Se casse au premier coup de coude.",
-    flavor: "Joyeux Jean-Noël à tous.", atk: 1200, def: 1200 },
   { id: "originel", name: "Jean-Baptiste", emoji: "✨", rarity: "mythique", type: "Forme originelle",
     power: "L’Original", text: "Toutes les autres cartes ne sont que des copies. Gagne la partie.",
     flavor: "Avant Jean Bateau, avant Jean Batman… il y avait lui.", atk: "∞", def: "∞" },
@@ -279,7 +259,6 @@ window.JB_CARDS = [
 window.JB_SPECIAL = {
   "01-06": "balthazar", // Épiphanie
   "06-24": "originel",  // Saint Jean-Baptiste
-  "12-25": "baboule",   // Noël
 };
 
 /* Date de lancement (carte n°1) et carte du premier jour. */
