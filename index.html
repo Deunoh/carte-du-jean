@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>La Carte du Jean</title>
+  <meta name="description" content="Chaque jour, une nouvelle carte Jean-Ba… à dévoiler." />
+  <meta property="og:title" content="La Carte du Jean" />
+  <meta property="og:description" content="Chaque jour, une nouvelle carte Jean-Ba… à dévoiler. Jean Bateau ? Jean Batman ? À toi de voir." />
+  <meta name="theme-color" content="#0b0918" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="aurora"></div><div class="stars"></div></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="logo" href="./">
+      <span class="logo-mark">JB</span>
+      <span class="logo-text">La Carte du <em>Jean</em></span>
+    </a>
+    <nav class="top-actions">
+      <a class="pill" href="#dex">Jeandex <span id="dex-count-mini"></span></a>
+      <button class="icon-btn" id="mute" aria-label="Couper le son" title="Son">🔊</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="today" class="today">
+      <p class="kicker"><span id="today-num"></span><span class="dot">•</span><span id="today-date"></span></p>
+      <div id="today-host" class="reveal-host"></div>
+
+      <div id="today-info" class="info" hidden>
+        <span class="rarity-badge" id="today-rarity"></span>
+        <h1 id="today-name"></h1>
+        <div class="actions">
+          <button class="btn primary" id="btn-share">📤 Partager</button>
+          <button class="btn" id="btn-replay">🔁 Revoir l'animation</button>
+        </div>
+      </div>
+
+      <p class="countdown">Prochaine carte dans <strong id="countdown">--:--:--</strong></p>
+    </section>
+
+    <section id="dex" class="dex">
+      <div class="section-head">
+        <h2>Le Jeandex</h2>
+        <p class="muted">Toutes les cartes que tu as dévoilées. Attrape-les toutes, ou presque.</p>
+      </div>
+      <div class="progress"><div class="progress-bar" id="dex-bar"></div><span id="dex-count"></span></div>
+
+      <div id="history-wrap" class="history-wrap">
+        <h3>Jours passés</h3>
+        <p class="muted small">Tu as raté un jour ? Les boosters non ouverts t'attendent ici.</p>
+        <div id="history" class="history"></div>
+      </div>
+
+      <div id="dex-grid" class="dex-grid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Aucun Jean-Baptiste n'a été blessé durant la fabrication de ces cartes.</p>
+  </footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-body" role="dialog" aria-modal="true">
+      <button class="icon-btn modal-close" data-close aria-label="Fermer">✕</button>
+      <p class="kicker" id="modal-kicker"></p>
+      <div id="modal-host" class="reveal-host"></div>
+      <div id="modal-info" class="info" hidden>
+        <span class="rarity-badge" id="modal-rarity"></span>
+        <h2 id="modal-name"></h2>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
