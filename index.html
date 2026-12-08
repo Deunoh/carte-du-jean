@@ -8,7 +8,7 @@
   <meta property="og:title" content="La Carte du Jean" />
   <meta property="og:description" content="Chaque jour, une nouvelle carte Jean-Ba… à dévoiler. Jean Bateau ? Jean Batman ? À toi de voir." />
   <meta name="theme-color" content="#0b0918" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='6' width='52' height='52' rx='12' fill='%23ffc23d'/><text x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='28' fill='%231b1030'>JB</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -26,7 +26,7 @@
     </a>
     <nav class="top-actions">
       <a class="pill" href="#dex">Jeandex <span id="dex-count-mini"></span></a>
-      <button class="icon-btn" id="mute" aria-label="Couper le son" title="Son">🔊</button>
+      <button class="icon-btn" id="mute" aria-label="Couper le son" title="Son"></button>
     </nav>
   </header>
 
@@ -39,8 +39,8 @@
         <span class="rarity-badge" id="today-rarity"></span>
         <h1 id="today-name"></h1>
         <div class="actions">
-          <button class="btn primary" id="btn-share">📤 Partager</button>
-          <button class="btn" id="btn-replay">🔁 Revoir l'animation</button>
+          <button class="btn primary" id="btn-share"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Partager</button>
+          <button class="btn" id="btn-replay"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Revoir l'animation</button>
         </div>
       </div>
 
@@ -71,7 +71,7 @@
   <div id="modal" class="modal" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-body" role="dialog" aria-modal="true">
-      <button class="icon-btn modal-close" data-close aria-label="Fermer">✕</button>
+      <button class="icon-btn modal-close" data-close aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <p class="kicker" id="modal-kicker"></p>
       <div id="modal-host" class="reveal-host"></div>
       <div id="modal-info" class="info" hidden>

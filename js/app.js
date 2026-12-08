@@ -1,6 +1,15 @@
 (() => {
   "use strict";
 
+  // ═════════════ Icônes (SVG inline) ═════════════
+  const svg = (d, fill = false) => `<svg class="ico" viewBox="0 0 24 24" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    sound: svg('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'),
+    mute: svg('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>'),
+    sword: svg('<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>'),
+    shield: svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+  };
+
   // ═════════════ Données & config ═════════════
   const CARDS = window.JB_CARDS;
   const SPECIAL = window.JB_SPECIAL || {};
@@ -237,9 +246,9 @@
               <p class="c-flavor">${card.flavor}</p>
             </div>
             <footer class="c-foot">
-              <span class="stat">⚔️ ${card.atk}</span>
+              <span class="stat">${ICON.sword}${card.atk}</span>
               <span class="set">JB·TCG</span>
-              <span class="stat">🛡️ ${card.def}</span>
+              <span class="stat">${ICON.shield}${card.def}</span>
             </footer>
           </div>
           <div class="holo"></div><div class="sparkle"></div><div class="glare"></div>
@@ -427,17 +436,17 @@
   $("#btn-share").addEventListener("click", async () => {
     const r = RARITY[todayCard.rarity];
     const url = location.origin + location.pathname;
-    const text = `🃏 La Carte du Jean n°${dayNumber(TODAY)} : ${todayCard.name} ${todayCard.emoji} — ${r.label} !`;
+    const text = `La Carte du Jean n°${dayNumber(TODAY)} : ${todayCard.name} (${r.label})`;
     if (navigator.share) {
       try { await navigator.share({ title: "La Carte du Jean", text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("Copié ! Colle-le dans le groupe 📋"); }
-    catch { toast("Impossible de copier 😕"); }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("Copié, colle-le dans le groupe"); }
+    catch { toast("Impossible de copier le lien"); }
   });
 
   // ═════════════ Mute ═════════════
   const muteBtn = $("#mute");
-  const paintMute = () => { muteBtn.textContent = state.muted ? "🔇" : "🔊"; muteBtn.setAttribute("aria-label", state.muted ? "Activer le son" : "Couper le son"); };
+  const paintMute = () => { muteBtn.innerHTML = state.muted ? ICON.mute : ICON.sound; muteBtn.setAttribute("aria-label", state.muted ? "Activer le son" : "Couper le son"); };
   paintMute();
   muteBtn.addEventListener("click", () => { state.muted = !state.muted; save(); paintMute(); });
 

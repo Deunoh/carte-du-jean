@@ -192,7 +192,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
   z-index: 2;
 }
 .pack-top::after {
-  content: "✂ · · · · · · · · · · · · ·"; position: absolute; left: 8%; bottom: 26%;
+  content: "· · · · · · · · · · · · · · · ·"; position: absolute; left: 8%; bottom: 26%;
   font-size: 11px; color: #fff9; letter-spacing: 2px;
 }
 .pack-body {
@@ -574,3 +574,9 @@ body.quake main { animation: quake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 /* Mini-cartes du Jeandex */
 .dex-cell .face { border-radius: 9px; }
 .dex-cell .card:hover { z-index: 2; }
+
+/* Icônes */
+.ico { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.icon-btn .ico { width: 18px; height: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; }
+.c-foot .stat .ico { width: 4.2cqw; height: 4.2cqw; stroke-width: 2.4; opacity: 0.85; }
