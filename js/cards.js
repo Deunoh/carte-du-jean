@@ -492,7 +492,7 @@ window.JB_CARDS = [
   { id: "mele", name: "Jean Mêlé", emoji: "🎧", rarity: "commune", type: "Emmêlé",
     power: "Câbles emmêlés", text: "Passe dix minutes à démêler ses écouteurs.",
     flavor: "Il a pourtant des écouteurs sans fil.", atk: 400, def: 600 },
-  { id: "bon", name: "Jean Bon", emoji: "🥪", rarity: "commune", type: "Sandwich",
+  { id: "bon", name: "Jean Bonbeurre", emoji: "🥪", rarity: "commune", type: "Sandwich",
     power: "Jambon-beurre", text: "Le sandwich le plus fiable de France. Comme lui.",
     flavor: "Sans cornichons. Il n’est pas fou.", atk: 800, def: 800 },
   { id: "gembre", name: "Jean Gembre", emoji: "🫚", rarity: "commune", type: "Épice",
