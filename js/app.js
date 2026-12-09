@@ -13,6 +13,7 @@
   // ═════════════ Données & config ═════════════
   const CARDS = window.JB_CARDS;
   const SPECIAL = window.JB_SPECIAL || {};
+  const PINNED = window.JB_PINNED || {};
   const START = window.JB_START;
   const FIRST = window.JB_FIRST;
 
@@ -56,22 +57,41 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  const permCache = {};
-  function perm(cycle) {
-    if (permCache[cycle]) return permCache[cycle];
-    const arr = REGULAR.slice();
-    const rnd = mulberry32(0x7ea4b + cycle * 7919);
+  // Jeu de mot = tout ce qui ne commence pas par « Jean Ba… » (Jean Sérien, Jean Bobiné…)
+  const isPun = (c) => !/^Jean[ -]B[aâ]/.test(c.name);
+  function shuffle(arr, rnd) {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(rnd() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
-    if (cycle === 0 && FIRST) {
-      const k = arr.findIndex((c) => c.id === FIRST);
-      if (k > 0) [arr[0], arr[k]] = [arr[k], arr[0]];
+    return arr;
+  }
+  const permCache = {};
+  function perm(cycle) {
+    if (permCache[cycle]) return permCache[cycle];
+    const rnd = mulberry32(0x7ea4b + cycle * 7919);
+    const all = shuffle(REGULAR.slice(), rnd);
+    const first = cycle === 0 && FIRST ? all.find((c) => c.id === FIRST) : null;
+    const puns = all.filter((c) => isPun(c) && c !== first);
+    const rest = all.filter((c) => !isPun(c) && c !== first);
+    let arr;
+    if (puns.length <= rest.length) {
+      // Jamais deux jeux de mot d'affilée : chacun va juste après une carte
+      // « normale », dans un emplacement tiré au hasard. Un cycle commence
+      // toujours par une carte normale, donc pas de doublé entre deux cycles.
+      const slots = new Set(shuffle([...rest.keys()], rnd).slice(0, puns.length));
+      arr = [];
+      let p = 0;
+      rest.forEach((c, i) => { arr.push(c); if (slots.has(i)) arr.push(puns[p++]); });
+    } else {
+      arr = puns.concat(rest);
+      shuffle(arr, rnd);
     }
+    if (first) arr.unshift(first);
     return (permCache[cycle] = arr);
   }
   function cardFor(date) {
+    if (PINNED[date] && byId[PINNED[date]]) return byId[PINNED[date]];
     const sp = SPECIAL[date.slice(5)];
     if (sp && byId[sp]) return byId[sp];
     const d = Math.max(0, dayIndex(date));

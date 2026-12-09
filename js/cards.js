@@ -11,8 +11,8 @@ window.JB_CARDS = [
   { id: "bateau", name: "Jean Bateau", emoji: "⛵", rarity: "rare", type: "Marin", hue: 200,
     power: "Ça tangue", text: "Donne le mal de mer à toute la table dès qu’il se balance sur sa chaise.",
     flavor: "Il n’a jamais quitté le port, mais il en parle comme un capitaine.", atk: 1200, def: 900 },
-  { id: "bannette", name: "Jean Bannette", emoji: "🧺", rarity: "legendaire", type: "Boulanger", hue: 35,
-    power: "Panière infinie", text: "Peut stocker 14 croissants sans que personne ne s’en aperçoive.",
+  { id: "bannette", name: "Jean Bannette", emoji: "📥", rarity: "legendaire", type: "Bureaucrate", hue: 210,
+    power: "Pile infinie", text: "Peut empiler 400 documents sans qu’aucun ne soit jamais traité.",
     flavor: "La bannette est pleine. La bannette est toujours pleine.", atk: 2300, def: 2900 },
   { id: "batman", name: "Jean Batman", emoji: "🦇", rarity: "legendaire", type: "Justicier", hue: 235,
     power: "Je suis la nuit", text: "Disparaît dès qu’on parle de réunion. Réapparaît à la machine à café.",
@@ -228,9 +228,6 @@ window.JB_CARDS = [
   { id: "banco", name: "Jean Banco", emoji: "🎰", rarity: "epique", type: "Flambeur", hue: 290,
     power: "Tapis", text: "Mise tout sur un seul ticket à gratter. Perd. Recommence.",
     flavor: "« Cette fois, c’est la bonne. »", atk: 2000, def: 1000 },
-  { id: "banshee", name: "Jean Banshee", emoji: "👻", rarity: "epique", type: "Spectre", hue: 260,
-    power: "Cri strident", text: "Hurle dès que le Wi-Fi coupe. On l’entend depuis le parking.",
-    flavor: "Les murs ont des oreilles. Lui a des cordes vocales.", atk: 2000, def: 1200 },
   { id: "barbare", name: "Jean Barbare", emoji: "🪓", rarity: "epique", type: "Guerrier", hue: 10,
     power: "Rage berserk", text: "Secoue le distributeur jusqu’à ce qu’il rende la monnaie.",
     flavor: "Le distributeur a démissionné.", atk: 2500, def: 1200 },
@@ -242,9 +239,6 @@ window.JB_CARDS = [
   { id: "badass", name: "Jean Badass", emoji: "😎", rarity: "legendaire", type: "Légende",
     power: "Lunettes noires", text: "Ne se retourne jamais pour regarder l’explosion.",
     flavor: "Il garde ses lunettes de soleil en visio.", atk: 2700, def: 2300 },
-  { id: "baryonyx", name: "Jean Baryonyx", emoji: "🦖", rarity: "legendaire", type: "Dinosaure", hue: 100,
-    power: "Préhistorique", text: "Utilise encore Internet Explorer. Et il en est fier.",
-    flavor: "Il était là avant le Wi-Fi.", atk: 2900, def: 2100 },
 
   // ══════════ Les demandés ══════════
   { id: "balcon", name: "Jean Balcon", emoji: "🌇", rarity: "rare", type: "Spectateur",
@@ -512,12 +506,6 @@ window.JB_CARDS = [
   { id: "barthez", name: "Jean Barthez", emoji: "🧤", rarity: "epique", type: "Gardien",
     power: "Arrêt réflexe", text: "Bloque toutes les tâches qu’on essaie de lui refiler.",
     flavor: "On lui embrasse le crâne avant chaque réunion.", atk: 1500, def: 2700 },
-  { id: "bacri", name: "Jean Bacri", emoji: "😒", rarity: "rare", type: "Grincheux",
-    power: "Mauvaise humeur", text: "Trouve un défaut à tout. Même aux vacances.",
-    flavor: "Il sourit une fois par an. Sur la photo d’équipe.", atk: 1300, def: 1600 },
-  { id: "balladur", name: "Jean Balladur", emoji: "🗳️", rarity: "rare", type: "Politique",
-    power: "Je vous demande de vous arrêter", text: "Coupe court à tous les débats de la machine à café.",
-    flavor: "Il est déçu. Profondément.", atk: 1100, def: 1600 },
   { id: "barack", name: "Jean Barack", emoji: "🎤", rarity: "legendaire", type: "Président",
     power: "Yes we can", text: "Motive toute l’équipe avec un discours. Personne ne fait rien de plus.",
     flavor: "Il a fini par un mic drop. Avec la télécommande du projo.", atk: 2500, def: 2600 },
@@ -542,18 +530,12 @@ window.JB_CARDS = [
   { id: "baggins", name: "Jean Baggins", emoji: "🍳", rarity: "rare", type: "Hobbit",
     power: "Second petit-déjeuner", text: "Mange à 9h, à 10h, à 11h et à midi.",
     flavor: "Il a un anneau. Il ne veut pas en parler.", atk: 1000, def: 1400 },
-  { id: "bacchus", name: "Jean Bacchus", emoji: "🍇", rarity: "epique", type: "Dieu",
-    power: "Divin nectar", text: "Transforme l’eau du pot de départ en vin. Enfin, il en apporte.",
-    flavor: "Le dieu des afterworks.", atk: 1900, def: 1900 },
   { id: "bayard", name: "Jean Bayard", emoji: "🛡️", rarity: "epique", type: "Chevalier",
     power: "Sans peur et sans reproche", text: "Ose dire au chef que son idée est nulle.",
     flavor: "On a gravé son nom sur le mur de la cafét’.", atk: 2000, def: 2400 },
   { id: "banksy", name: "Jean Banksy", emoji: "🎨", rarity: "rare", type: "Street artist",
     power: "Œuvre anonyme", text: "Dessine sur le tableau blanc. Personne ne sait qui c’est.",
     flavor: "Il a passé le planning à la broyeuse. C’était de l’art.", atk: 1400, def: 1300 },
-  { id: "balzac", name: "Jean Balzac", emoji: "📜", rarity: "commune", type: "Écrivain",
-    power: "Comédie humaine", text: "Écrit des mails de quatre pages.",
-    flavor: "Il commence toujours par « Cher collègue, ».", atk: 600, def: 1200 },
   { id: "baudelaire", name: "Jean Baudelaire", emoji: "🥀", rarity: "rare", type: "Poète",
     power: "Spleen", text: "Déprime en regardant la pluie par la fenêtre du bureau.",
     flavor: "Les fleurs du mal ? Les plantes de l’accueil.", atk: 1100, def: 1300 },
@@ -739,9 +721,6 @@ window.JB_CARDS = [
   { id: "bateleur", name: "Jean Bateleur", emoji: "🤹", rarity: "rare", type: "Jongleur",
     power: "Multitâche", text: "Jongle entre six projets. En fait tomber cinq.",
     flavor: "Le public applaudit quand même.", atk: 1300, def: 900 },
-  { id: "baptisserie", name: "Jean Baptisserie", emoji: "🎂", rarity: "rare", type: "Pâtissier",
-    power: "Fournée du lundi", text: "Ramène des gâteaux maison que personne n’ose refuser.",
-    flavor: "Il a fait un layer cake. Un mardi.", atk: 1000, def: 1500 },
   { id: "ballotin", name: "Jean Ballotin", emoji: "🍫", rarity: "commune", type: "Chocolatier",
     power: "Boîte de chocolats", text: "Ramène des chocolats et mange tous les pralinés.",
     flavor: "Il ne reste que ceux à la liqueur.", atk: 600, def: 700 },
@@ -802,6 +781,21 @@ window.JB_CARDS = [
   { id: "bachata", name: "Jean Bachata", emoji: "💃", rarity: "commune", type: "Danseur",
     power: "Pas de danse", text: "Danse dès qu’il y a de la musique. Même la sonnerie de Teams.",
     flavor: "Il a pris des cours. Ça se voit trop.", atk: 900, def: 700 },
+  { id: "baignoire", name: "Jean Baignoire", emoji: "🛁", rarity: "rare", type: "Rêveur",
+    power: "Eurêka", text: "Toutes ses meilleures idées lui viennent dans le bain. Il les oublie en sortant.",
+    flavor: "Il a essayé un carnet étanche. Il l’a oublié aussi.", atk: 900, def: 1300 },
+  { id: "balancoire", name: "Jean Balançoire", emoji: "🎢", rarity: "commune", type: "Indécis",
+    power: "Va-et-vient", text: "Change d’avis toutes les cinq minutes.",
+    flavor: "Il a dit oui. Puis non. Puis « on verra ».", atk: 600, def: 600 },
+  { id: "banquette", name: "Jean Banquette", emoji: "🛋️", rarity: "commune", type: "Squatteur",
+    power: "Pied-à-terre", text: "Squatte le canapé des potes depuis « deux jours », il y a trois mois.",
+    flavor: "Il a reçu son courrier chez toi.", atk: 400, def: 1100 },
+  { id: "baudruche", name: "Jean Baudruche", emoji: "🎈", rarity: "rare", type: "Vantard",
+    power: "Gonflage", text: "Gonfle chaque histoire jusqu’à ce qu’elle éclate.",
+    flavor: "Le poisson faisait 20 cm. Il en fait 2 mètres maintenant.", atk: 1300, def: 500 },
+  { id: "bavure", name: "Jean Bavure", emoji: "🖊️", rarity: "commune", type: "Maladroit",
+    power: "Encre partout", text: "Signe tous les documents avec un stylo qui fuit.",
+    flavor: "Sa signature fait la taille d’une main.", atk: 500, def: 400 },
 
   // ── Cartes spéciales (jours de fête) ──
   { id: "balthazar", name: "Jean Balthazar", emoji: "👑", rarity: "legendaire", type: "Roi mage", hue: 45,
@@ -816,6 +810,14 @@ window.JB_CARDS = [
 window.JB_SPECIAL = {
   "01-06": "balthazar", // Épiphanie
   "06-24": "originel",  // Saint Jean-Baptiste
+};
+
+/* Jours déjà joués (AAAA-MM-JJ) → id de carte. Le tirage dépend de la liste
+   des cartes : en ajouter ou en retirer change les jours suivants. On fige
+   ici les jours passés pour qu'ils ne changent pas. */
+window.JB_PINNED = {
+  "2026-12-08": "batman",
+  "2026-12-09": "babord",
 };
 
 /* Date de lancement (carte n°1) et carte du premier jour. */
