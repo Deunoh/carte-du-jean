@@ -40,6 +40,8 @@
   const params = new URLSearchParams(location.search);
   const forced = params.get("date");
   const TODAY = forced && /^\d{4}-\d{2}-\d{2}$/.test(forced) ? forced : localToday();
+  // ?tout : aperçu avec toutes les cartes dévoilées dans le Jeandex (rien n'est sauvegardé)
+  const PREVIEW = params.has("tout");
 
   const fmtLong = (s) => new Date(toUTC(s)).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
   const fmtShort = (s) => new Date(toUTC(s)).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
@@ -464,7 +466,7 @@
 
   // ═════════════ Jeandex ═════════════
   function renderDex() {
-    const found = new Set(Object.values(state.revealed));
+    const found = PREVIEW ? new Set(CARDS.map((c) => c.id)) : new Set(Object.values(state.revealed));
     const total = CARDS.length;
     $("#dex-count").textContent = `${found.size} / ${total} cartes`;
     $("#dex-count-mini").textContent = `${found.size}/${total}`;
