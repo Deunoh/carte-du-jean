@@ -35,12 +35,27 @@
   const toUTC = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
   const fromUTC = (t) => { const d = new Date(t); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; };
   const addDays = (s, n) => fromUTC(toUTC(s) + n * 864e5);
-  const dayIndex = (s) => Math.round((toUTC(s) - toUTC(START)) / 864e5);
+  // Une carte par jour de semaine : rien le samedi ni le dimanche.
+  const weekday = (s) => new Date(toUTC(s)).getUTCDay(); // 0 = dimanche, 6 = samedi
+  const isWeekend = (s) => weekday(s) === 0 || weekday(s) === 6;
+  const lastWeekday = (s) => { while (isWeekend(s)) s = addDays(s, -1); return s; };
+  const nextWeekday = (s) => { do s = addDays(s, 1); while (isWeekend(s)); return s; };
+  // nombre de jours de semaine entre START (inclus) et s (exclu)
+  function dayIndex(s) {
+    const days = Math.round((toUTC(s) - toUTC(START)) / 864e5);
+    if (days <= 0) return 0;
+    let n = Math.floor(days / 7) * 5;
+    const w0 = weekday(START);
+    for (let i = 0; i < days % 7; i++) { const w = (w0 + i) % 7; if (w !== 0 && w !== 6) n++; }
+    return n;
+  }
   const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
   const params = new URLSearchParams(location.search);
   const forced = params.get("date");
   const TODAY = forced && /^\d{4}-\d{2}-\d{2}$/.test(forced) ? forced : localToday();
+  // Le week-end, on reste sur la carte du vendredi.
+  const DRAW = lastWeekday(TODAY);
   // ?tout : aperçu avec toutes les cartes dévoilées dans le Jeandex (rien n'est sauvegardé)
   const PREVIEW = params.has("tout");
 
@@ -90,10 +105,19 @@
     if (first) arr.unshift(first);
     return (permCache[cycle] = arr);
   }
+  // Carte de fête du jour. Une fête qui tombe un week-end sort le vendredi d'avant.
+  function specialFor(date) {
+    if (isWeekend(date)) return null;
+    const keys = [date.slice(5)];
+    if (weekday(date) === 5) keys.push(addDays(date, 1).slice(5), addDays(date, 2).slice(5));
+    for (const k of keys) if (SPECIAL[k] && byId[SPECIAL[k]]) return byId[SPECIAL[k]];
+    return null;
+  }
   function cardFor(date) {
+    date = lastWeekday(date);
     if (PINNED[date] && byId[PINNED[date]]) return byId[PINNED[date]];
-    const sp = SPECIAL[date.slice(5)];
-    if (sp && byId[sp]) return byId[sp];
+    const sp = specialFor(date);
+    if (sp) return sp;
     const d = Math.max(0, dayIndex(date));
     const n = REGULAR.length;
     return perm(Math.floor(d / n))[d % n];
@@ -258,7 +282,7 @@
             </header>
             <div class="c-art">
               <div class="c-pattern"></div><div class="c-dots"></div>
-              ${date && SPECIAL[date.slice(5)] ? '<span class="c-tag">Édition spéciale</span>' : ""}
+              ${date && specialFor(date) ? '<span class="c-tag">Édition spéciale</span>' : ""}
               <span class="c-emoji">${card.emoji}</span>
               <span class="c-num">${dexNumber(card)}</span>
             </div>
@@ -422,10 +446,12 @@
 
   // ═════════════ Page : carte du jour ═════════════
   const $ = (s) => document.querySelector(s);
-  const todayCard = cardFor(TODAY);
+  const todayCard = cardFor(DRAW);
+  const weekend = isWeekend(TODAY);
 
-  $("#today-num").textContent = `Carte du jour n°${dayNumber(TODAY)}`;
-  $("#today-date").textContent = fmtLong(TODAY);
+  $("#today-num").textContent = `${weekend ? "Carte du vendredi" : "Carte du jour"} n°${dayNumber(DRAW)}`;
+  $("#today-date").textContent = fmtLong(DRAW);
+  if (weekend) $("#countdown-label").textContent = "Pas de carte le week-end. Prochaine carte dans";
 
   function fillInfo(prefix, card) {
     const r = RARITY[card.rarity];
@@ -440,9 +466,9 @@
   }
 
   function mountToday(replay = false) {
-    const already = isRevealed(TODAY) && !replay;
+    const already = isRevealed(DRAW) && !replay;
     $("#today-info").hidden = true;
-    createReveal($("#today-host"), TODAY, {
+    createReveal($("#today-host"), DRAW, {
       already,
       onRevealed: (c) => { fillInfo("today", c); renderDex(); },
     });
@@ -458,7 +484,7 @@
   $("#btn-share").addEventListener("click", async () => {
     const r = RARITY[todayCard.rarity];
     const url = location.origin + location.pathname;
-    const text = `La Carte du Jean n°${dayNumber(TODAY)} : ${todayCard.name} (${r.label})`;
+    const text = `La Carte du Jean n°${dayNumber(DRAW)} : ${todayCard.name} (${r.label})`;
     if (navigator.share) {
       try { await navigator.share({ title: "La Carte du Jean", text, url }); return; } catch (e) { if (e.name === "AbortError") return; }
     }
@@ -475,11 +501,13 @@
   // ═════════════ Compte à rebours ═════════════
   function tick() {
     const now = new Date();
-    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const [y, mo, d] = nextWeekday(localToday()).split("-").map(Number);
+    const next = new Date(y, mo - 1, d);
     let s = Math.max(0, Math.floor((next - now) / 1000));
+    const j = Math.floor(s / 86400); s -= j * 86400;
     const h = Math.floor(s / 3600); s -= h * 3600;
     const m = Math.floor(s / 60); s -= m * 60;
-    $("#countdown").textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    $("#countdown").textContent = `${j ? j + " j " : ""}${pad(h)}:${pad(m)}:${pad(s)}`;
     if (!forced && localToday() !== TODAY) location.reload();
   }
   tick(); setInterval(tick, 1000);
@@ -492,12 +520,13 @@
     $("#dex-count-mini").textContent = `${found.size}/${total}`;
     $("#dex-bar").style.width = `${(found.size / total) * 100}%`;
 
-    // jours passés (30 derniers max)
+    // jours de semaine passés (30 derniers max)
     const hist = $("#history");
     hist.innerHTML = "";
-    const first = Math.max(0, dayIndex(TODAY) - 30);
-    for (let i = dayIndex(TODAY) - 1; i >= first; i--) {
-      const date = addDays(START, i);
+    let prev = DRAW;
+    for (let k = 0; k < 30; k++) {
+      const date = (prev = lastWeekday(addDays(prev, -1)));
+      if (toUTC(date) < toUTC(START)) break;
       const done = isRevealed(date);
       const c = cardFor(date);
       const b = document.createElement("button");

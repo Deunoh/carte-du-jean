@@ -1,6 +1,6 @@
 # 🃏 La Carte du Jean
 
-Chaque jour, un nouveau booster à ouvrir et une carte **Jean-Ba…** à dévoiler.
+Chaque jour de semaine (pas le week-end), un nouveau booster à ouvrir et une carte **Jean-Ba…** à dévoiler.
 Jean Bateau, Jean Batman, Jean Baltrou, Jean Bannette… 85 cartes, 5 raretés.
 
 - **Même carte pour tout le monde** le même jour (tirage déterministe, pas de serveur).
