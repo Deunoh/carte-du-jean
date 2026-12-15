@@ -283,7 +283,7 @@
             <div class="c-art">
               <div class="c-pattern"></div><div class="c-dots"></div>
               ${date && specialFor(date) ? '<span class="c-tag">Édition spéciale</span>' : ""}
-              <span class="c-emoji">${card.emoji}</span>
+              ${card.art ? `<span class="c-emoji c-drawn">${card.art}</span>` : `<span class="c-emoji">${card.emoji}</span>`}
               <span class="c-num">${dexNumber(card)}</span>
             </div>
             <div class="c-type"><span>${card.type}</span><span class="rar">${r.label}</span></div>

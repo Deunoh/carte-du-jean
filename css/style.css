@@ -401,6 +401,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
   position: relative; z-index: 1; font-size: 33cqw; line-height: 1;
   filter: drop-shadow(0 2.4cqw 2.4cqw rgba(0, 0, 0, 0.45));
 }
+.c-drawn svg { display: block; width: 40cqw; height: 40cqw; }
 .stage[data-state="revealed"] .c-emoji { animation: emojiBob 4s ease-in-out infinite; }
 @keyframes emojiBob { 50% { transform: translateY(-2.5%) rotate(-2deg) scale(1.03); } }
 .r-mythique .c-art { animation: gemRainbow 6s linear infinite; }

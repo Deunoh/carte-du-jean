@@ -17,7 +17,23 @@ window.JB_CARDS = [
   { id: "batman", name: "Jean Batman", emoji: "🦇", rarity: "legendaire", type: "Justicier", hue: 235,
     power: "Je suis la nuit", text: "Disparaît dès qu’on parle de réunion. Réapparaît à la machine à café.",
     flavor: "Pas le héros que l’open space mérite, mais celui dont il a besoin.", atk: 2800, def: 2500 },
-  { id: "baltrou", name: "Jean Baltrou", emoji: "⛳", rarity: "legendaire", type: "Golfeur", hue: 110,
+  { id: "baltrou", name: "Jean Baltrou", emoji: "🐖", rarity: "legendaire", type: "Golfeur", hue: 110,
+    // dessin maison (arrière-train de cochon) à la place de l'emoji
+    art: `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M31 26 L22 6 L42 17 Z" fill="#f28db2"/>
+      <path d="M69 26 L78 6 L58 17 Z" fill="#f28db2"/>
+      <rect x="26" y="70" width="15" height="24" rx="5" fill="#f59ab9"/>
+      <rect x="59" y="70" width="15" height="24" rx="5" fill="#f59ab9"/>
+      <path d="M26 87h15v4a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z" fill="#7a3d4f"/>
+      <path d="M59 87h15v4a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z" fill="#7a3d4f"/>
+      <path d="M33.5 88v7M66.5 88v7" stroke="#f59ab9" stroke-width="1.6"/>
+      <ellipse cx="50" cy="51" rx="37" ry="33" fill="#f49bbb"/>
+      <ellipse cx="44" cy="40" rx="24" ry="17" fill="#ffd3e2" opacity=".45"/>
+      <ellipse cx="35" cy="56" rx="10" ry="13" fill="#fff" opacity=".18"/>
+      <ellipse cx="65" cy="56" rx="10" ry="13" fill="#fff" opacity=".18"/>
+      <path d="M50 44 Q47.5 62 50 81" stroke="#d45f88" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M50 21 c-1 -7 9 -9 9 -3 c0 5 -8 5 -7 -1 c1 -6 11 -7 13 -12" stroke="#e8749e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    </svg>`,
     power: "Hole in one", text: "Envoie une boulette de papier dans la poubelle à 8 mètres. Du premier coup.",
     flavor: "Le trou, c’est lui qui le choisit.", atk: 2900, def: 2000 },
 
@@ -828,7 +844,8 @@ window.JB_CARDS = [
 /* Dates fixes (MM-JJ) → id de carte. Ces cartes ne sortent QUE ces jours-là. */
 window.JB_SPECIAL = {
   "01-06": "balthazar", // Épiphanie
-  "06-24": "originel",  // Saint Jean-Baptiste
+  "06-24": "baltrou",   // Saint-Jean
+  "12-22": "originel",  // Jean-Baptiste
 };
 
 /* Jours déjà joués (AAAA-MM-JJ) → id de carte. Le tirage dépend de la liste
@@ -839,6 +856,8 @@ window.JB_PINNED = {
   "2026-12-09": "babord",
   "2026-12-10": "batsignal",
   "2026-12-11": "barriere",
+  "2026-12-14": "balourd",
+  "2026-12-15": "ballon",
 };
 
 /* Date de lancement (carte n°1) et carte du premier jour. */
