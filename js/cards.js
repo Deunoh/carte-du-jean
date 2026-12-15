@@ -17,7 +17,7 @@ window.JB_CARDS = [
   { id: "batman", name: "Jean Batman", emoji: "🦇", rarity: "legendaire", type: "Justicier", hue: 235,
     power: "Je suis la nuit", text: "Disparaît dès qu’on parle de réunion. Réapparaît à la machine à café.",
     flavor: "Pas le héros que l’open space mérite, mais celui dont il a besoin.", atk: 2800, def: 2500 },
-  { id: "baltrou", name: "Jean Baltrou", emoji: "🐖", rarity: "legendaire", type: "Golfeur", hue: 110,
+  { id: "baltrou", name: "Jean Baltrou", emoji: "🐖", rarity: "legendaire", type: "Porcin", hue: 110,
     // dessin maison (arrière-train de cochon) à la place de l'emoji
     art: `<svg viewBox="0 0 100 100" aria-hidden="true">
       <path d="M31 26 L22 6 L42 17 Z" fill="#f28db2"/>
@@ -34,8 +34,8 @@ window.JB_CARDS = [
       <path d="M50 44 Q47.5 62 50 81" stroke="#d45f88" stroke-width="2.6" fill="none" stroke-linecap="round"/>
       <path d="M50 21 c-1 -7 9 -9 9 -3 c0 5 -8 5 -7 -1 c1 -6 11 -7 13 -12" stroke="#e8749e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
     </svg>`,
-    power: "Hole in one", text: "Envoie une boulette de papier dans la poubelle à 8 mètres. Du premier coup.",
-    flavor: "Le trou, c’est lui qui le choisit.", atk: 2900, def: 2000 },
+    power: "Sans filtre", text: "Les Jean-Baptiste sont des trous de balle.",
+    flavor: "Lis son nom à l’envers. Voilà.", atk: 2900, def: 2000 },
 
   // ── Communes ──
   { id: "baguette", name: "Jean Baguette", emoji: "🥖", rarity: "commune", type: "Boulanger", hue: 38,
