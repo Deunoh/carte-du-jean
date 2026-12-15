@@ -35,7 +35,7 @@ window.JB_CARDS = [
       <path d="M50 21 c-1 -7 9 -9 9 -3 c0 5 -8 5 -7 -1 c1 -6 11 -7 13 -12" stroke="#e8749e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
     </svg>`,
     power: "Sans filtre", text: "Les Jean-Baptiste sont des trous de balle.",
-    flavor: "Lis son nom à l’envers. Voilà.", atk: 2900, def: 2000 },
+    flavor: "Les Jean-Paul, eux, ne le sont pas.", atk: 2900, def: 2000 },
 
   // ── Communes ──
   { id: "baguette", name: "Jean Baguette", emoji: "🥖", rarity: "commune", type: "Boulanger", hue: 38,
